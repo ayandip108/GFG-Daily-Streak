@@ -1,81 +1,38 @@
+import java.util.*;
+
 class Solution {
+    public int shortCycle(ArrayList<ArrayList<Integer>> adj) {
+        int V = adj.size();
+        int minCycle = Integer.MAX_VALUE;
 
-    public int shortCycle(int V, int[][] edges) {
-
-        // Code here
-
-        List<List<Integer>> adj = new ArrayList<>();
-
-        for (int i = 0; i < V; i++) adj.add(new ArrayList<>());
-
-        for (int[] e : edges) {
-
-            adj.get(e[0]).add(e[1]);
-
-            adj.get(e[1]).add(e[0]);
-
-        }
-
- 
-
-        int ans = Integer.MAX_VALUE;
-
- 
-
+        // Run BFS starting from every vertex
         for (int start = 0; start < V; start++) {
-
             int[] dist = new int[V];
-
-            Arrays.fill(dist, -1);
-
             int[] parent = new int[V];
-
+            Arrays.fill(dist, -1);
             Arrays.fill(parent, -1);
 
- 
-
             Queue<Integer> q = new LinkedList<>();
-
+            dist[start] = 0;
             q.offer(start);
 
-            dist[start] = 0;
-
- 
-
             while (!q.isEmpty()) {
-
                 int u = q.poll();
 
- 
-
                 for (int v : adj.get(u)) {
-
                     if (dist[v] == -1) {
-
                         dist[v] = dist[u] + 1;
-
                         parent[v] = u;
-
                         q.offer(v);
-
                     } else if (parent[u] != v) {
-
-                        
-
-                        ans = Math.min(ans, dist[u] + dist[v] + 1);
-
+                        // Found a cycle back to an already visited node
+                        minCycle = Math.min(minCycle, dist[u] + dist[v] + 1);
                     }
-
                 }
-
             }
-
         }
 
- 
-
-        return ans == Integer.MAX_VALUE ? -1 : ans;
-
+        return (minCycle == Integer.MAX_VALUE) ? -1 : minCycle;
     }
-
 }
+
